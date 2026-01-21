@@ -1,0 +1,471 @@
+import { Client, ClientPhoto, ClientNote } from '../types';
+
+export const mockClients: Client[] = [
+  {
+    id: 101,
+    businessId: 1,
+    name: "Sarah Johnson",
+    email: "sarah.j@email.com",
+    phone: "+1234567890",
+    avatar: "https://ui-avatars.com/api/?name=Sarah+Johnson&background=8B5CF6&color=fff",
+    birthday: "1990-05-15",
+    gender: "female",
+    address: "456 Park Avenue, New York, NY 10022",
+    joinDate: "2023-06-10",
+    totalVisits: 24,
+    totalSpent: 1850,
+    lastVisit: "2024-12-20",
+    preferredServices: ["Haircut & Style", "Hair Coloring - Full"],
+    preferredStaff: ["Emily Chen"],
+    tags: ["VIP", "Regular"],
+    notes: "Allergic to ammonia-based products. Prefers natural/organic products.",
+    status: "active"
+  },
+  {
+    id: 102,
+    businessId: 1,
+    name: "Michael Brown",
+    email: "michael.b@email.com",
+    phone: "+1234567891",
+    avatar: "https://ui-avatars.com/api/?name=Michael+Brown&background=EC4899&color=fff",
+    birthday: "1985-08-22",
+    gender: "male",
+    address: "789 Broadway, New York, NY 10003",
+    joinDate: "2023-08-15",
+    totalVisits: 18,
+    totalSpent: 810,
+    lastVisit: "2024-12-25",
+    preferredServices: ["Men's Haircut", "Beard Trim & Shape"],
+    preferredStaff: ["David Martinez"],
+    tags: ["Regular"],
+    status: "active"
+  },
+  {
+    id: 103,
+    businessId: 1,
+    name: "Emily Davis",
+    email: "emily.d@email.com",
+    phone: "+1234567892",
+    avatar: "https://ui-avatars.com/api/?name=Emily+Davis&background=10B981&color=fff",
+    birthday: "1992-03-10",
+    gender: "female",
+    address: "234 Madison Ave, New York, NY 10016",
+    joinDate: "2023-01-20",
+    totalVisits: 32,
+    totalSpent: 2840,
+    lastVisit: "2024-12-18",
+    preferredServices: ["Balayage", "Classic Facial"],
+    preferredStaff: ["Sarah Johnson", "Rachel Kim"],
+    tags: ["VIP", "Regular"],
+    notes: "Sensitive skin, prefers hypoallergenic products",
+    status: "active"
+  },
+  {
+    id: 104,
+    businessId: 1,
+    name: "Jennifer Wilson",
+    email: "jennifer.w@email.com",
+    phone: "+1234567893",
+    avatar: "https://ui-avatars.com/api/?name=Jennifer+Wilson&background=F59E0B&color=fff",
+    birthday: "1988-11-05",
+    gender: "female",
+    joinDate: "2023-09-12",
+    totalVisits: 15,
+    totalSpent: 1125,
+    lastVisit: "2024-12-22",
+    preferredServices: ["Gel Manicure", "Gel Pedicure"],
+    preferredStaff: ["Jessica Lee"],
+    tags: ["Regular"],
+    status: "active"
+  },
+  {
+    id: 105,
+    businessId: 1,
+    name: "David Martinez",
+    email: "david.m2@email.com",
+    phone: "+1234567894",
+    avatar: "https://ui-avatars.com/api/?name=David+Martinez&background=8B5CF6&color=fff",
+    birthday: "1983-07-18",
+    gender: "male",
+    joinDate: "2024-02-05",
+    totalVisits: 10,
+    totalSpent: 450,
+    lastVisit: "2024-12-28",
+    preferredServices: ["Men's Haircut", "Hot Towel Shave"],
+    preferredStaff: ["Michael Rodriguez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 106,
+    businessId: 1,
+    name: "Jessica Taylor",
+    email: "jessica.t@email.com",
+    phone: "+1234567895",
+    avatar: "https://ui-avatars.com/api/?name=Jessica+Taylor&background=EC4899&color=fff",
+    birthday: "1995-01-30",
+    gender: "female",
+    joinDate: "2023-07-08",
+    totalVisits: 22,
+    totalSpent: 1980,
+    lastVisit: "2024-12-15",
+    preferredServices: ["Haircut & Style", "Highlights - Partial"],
+    preferredStaff: ["Emily Chen"],
+    tags: ["Regular"],
+    status: "active"
+  },
+  {
+    id: 107,
+    businessId: 1,
+    name: "Robert Anderson",
+    email: "robert.a@email.com",
+    phone: "+1234567896",
+    avatar: "https://ui-avatars.com/api/?name=Robert+Anderson&background=10B981&color=fff",
+    birthday: "1980-12-12",
+    gender: "male",
+    joinDate: "2023-11-20",
+    totalVisits: 12,
+    totalSpent: 540,
+    lastVisit: "2024-12-27",
+    preferredServices: ["Men's Haircut"],
+    preferredStaff: ["Michael Rodriguez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 108,
+    businessId: 1,
+    name: "Amanda White",
+    email: "amanda.w2@email.com",
+    phone: "+1234567897",
+    avatar: "https://ui-avatars.com/api/?name=Amanda+White&background=F59E0B&color=fff",
+    birthday: "1991-09-25",
+    gender: "female",
+    joinDate: "2022-12-01",
+    totalVisits: 45,
+    totalSpent: 4050,
+    lastVisit: "2024-12-19",
+    preferredServices: ["Swedish Massage - 60 min", "Anti-Aging Facial"],
+    preferredStaff: ["Amanda White", "Rachel Kim"],
+    tags: ["VIP", "Regular"],
+    notes: "Prefers afternoon appointments",
+    status: "active"
+  },
+  {
+    id: 109,
+    businessId: 1,
+    name: "Christopher Lee",
+    email: "chris.lee@email.com",
+    phone: "+1234567898",
+    avatar: "https://ui-avatars.com/api/?name=Christopher+Lee&background=8B5CF6&color=fff",
+    birthday: "1987-04-14",
+    gender: "male",
+    joinDate: "2024-01-15",
+    totalVisits: 9,
+    totalSpent: 405,
+    lastVisit: "2024-12-26",
+    preferredServices: ["Men's Haircut", "Beard Trim & Shape"],
+    preferredStaff: ["David Martinez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 110,
+    businessId: 1,
+    name: "Michelle Garcia",
+    email: "michelle.g@email.com",
+    phone: "+1234567899",
+    avatar: "https://ui-avatars.com/api/?name=Michelle+Garcia&background=EC4899&color=fff",
+    birthday: "1993-06-08",
+    gender: "female",
+    joinDate: "2023-05-18",
+    totalVisits: 28,
+    totalSpent: 2520,
+    lastVisit: "2024-12-21",
+    preferredServices: ["Balayage", "Haircut & Style"],
+    preferredStaff: ["Sarah Johnson"],
+    tags: ["VIP", "Regular"],
+    status: "active"
+  },
+  {
+    id: 111,
+    businessId: 1,
+    name: "Daniel Thompson",
+    email: "daniel.t@email.com",
+    phone: "+1234568800",
+    avatar: "https://ui-avatars.com/api/?name=Daniel+Thompson&background=10B981&color=fff",
+    birthday: "1989-10-20",
+    gender: "male",
+    joinDate: "2023-10-05",
+    totalVisits: 14,
+    totalSpent: 630,
+    lastVisit: "2024-12-23",
+    preferredServices: ["Men's Haircut"],
+    preferredStaff: ["Michael Rodriguez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 112,
+    businessId: 1,
+    name: "Lisa Rodriguez",
+    email: "lisa.r@email.com",
+    phone: "+1234568801",
+    avatar: "https://ui-avatars.com/api/?name=Lisa+Rodriguez&background=F59E0B&color=fff",
+    birthday: "1994-02-17",
+    gender: "female",
+    joinDate: "2023-03-22",
+    totalVisits: 26,
+    totalSpent: 2340,
+    lastVisit: "2024-12-17",
+    preferredServices: ["Gel Manicure", "Gel Pedicure", "Nail Art"],
+    preferredStaff: ["Jessica Lee"],
+    tags: ["Regular"],
+    status: "active"
+  },
+  {
+    id: 113,
+    businessId: 1,
+    name: "Kevin Miller",
+    email: "kevin.m@email.com",
+    phone: "+1234568802",
+    avatar: "https://ui-avatars.com/api/?name=Kevin+Miller&background=8B5CF6&color=fff",
+    birthday: "1986-08-30",
+    gender: "male",
+    joinDate: "2024-03-10",
+    totalVisits: 7,
+    totalSpent: 315,
+    lastVisit: "2024-12-29",
+    preferredServices: ["Men's Haircut"],
+    preferredStaff: ["David Martinez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 114,
+    businessId: 1,
+    name: "Nicole Harris",
+    email: "nicole.h@email.com",
+    phone: "+1234568803",
+    avatar: "https://ui-avatars.com/api/?name=Nicole+Harris&background=EC4899&color=fff",
+    birthday: "1990-12-03",
+    gender: "female",
+    joinDate: "2023-04-15",
+    totalVisits: 30,
+    totalSpent: 2700,
+    lastVisit: "2024-12-16",
+    preferredServices: ["Hair Coloring - Full", "Haircut & Style"],
+    preferredStaff: ["Sarah Johnson"],
+    tags: ["VIP", "Regular"],
+    status: "active"
+  },
+  {
+    id: 115,
+    businessId: 1,
+    name: "Brandon Clark",
+    email: "brandon.c@email.com",
+    phone: "+1234568804",
+    avatar: "https://ui-avatars.com/api/?name=Brandon+Clark&background=10B981&color=fff",
+    birthday: "1982-05-28",
+    gender: "male",
+    joinDate: "2023-12-01",
+    totalVisits: 11,
+    totalSpent: 495,
+    lastVisit: "2024-12-24",
+    preferredServices: ["Men's Haircut", "Beard Trim & Shape"],
+    preferredStaff: ["Michael Rodriguez"],
+    tags: [],
+    status: "active"
+  },
+  // Adding more clients (total 50+)
+  {
+    id: 116,
+    businessId: 1,
+    name: "Stephanie Lewis",
+    email: "stephanie.l@email.com",
+    phone: "+1234568805",
+    avatar: "https://ui-avatars.com/api/?name=Stephanie+Lewis&background=F59E0B&color=fff",
+    birthday: "1996-07-12",
+    gender: "female",
+    joinDate: "2023-02-28",
+    totalVisits: 20,
+    totalSpent: 1600,
+    lastVisit: "2024-12-14",
+    preferredServices: ["Acrylic Full Set", "Nail Art"],
+    preferredStaff: ["Maria Garcia"],
+    tags: ["Regular"],
+    status: "active"
+  },
+  {
+    id: 117,
+    businessId: 1,
+    name: "Gregory Walker",
+    email: "gregory.w@email.com",
+    phone: "+1234568806",
+    avatar: "https://ui-avatars.com/api/?name=Gregory+Walker&background=8B5CF6&color=fff",
+    birthday: "1984-11-19",
+    gender: "male",
+    joinDate: "2024-01-20",
+    totalVisits: 8,
+    totalSpent: 360,
+    lastVisit: "2024-12-28",
+    preferredServices: ["Men's Haircut"],
+    preferredStaff: ["Michael Rodriguez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 118,
+    businessId: 1,
+    name: "Rachel Young",
+    email: "rachel.y@email.com",
+    phone: "+1234568807",
+    avatar: "https://ui-avatars.com/api/?name=Rachel+Young&background=EC4899&color=fff",
+    birthday: "1992-09-05",
+    gender: "female",
+    joinDate: "2022-11-10",
+    totalVisits: 38,
+    totalSpent: 3420,
+    lastVisit: "2024-12-20",
+    preferredServices: ["Deep Tissue Massage - 60 min", "Classic Facial"],
+    preferredStaff: ["Amanda White", "Rachel Kim"],
+    tags: ["VIP", "Regular"],
+    notes: "Monthly spa package subscriber",
+    status: "active"
+  },
+  {
+    id: 119,
+    businessId: 1,
+    name: "Patrick King",
+    email: "patrick.k@email.com",
+    phone: "+1234568808",
+    avatar: "https://ui-avatars.com/api/?name=Patrick+King&background=10B981&color=fff",
+    birthday: "1988-03-22",
+    gender: "male",
+    joinDate: "2023-08-30",
+    totalVisits: 13,
+    totalSpent: 585,
+    lastVisit: "2024-12-25",
+    preferredServices: ["Men's Haircut", "Hot Towel Shave"],
+    preferredStaff: ["David Martinez"],
+    tags: [],
+    status: "active"
+  },
+  {
+    id: 120,
+    businessId: 1,
+    name: "Angela Scott",
+    email: "angela.s@email.com",
+    phone: "+1234568809",
+    avatar: "https://ui-avatars.com/api/?name=Angela+Scott&background=F59E0B&color=fff",
+    birthday: "1991-01-16",
+    gender: "female",
+    joinDate: "2023-06-05",
+    totalVisits: 25,
+    totalSpent: 2125,
+    lastVisit: "2024-12-18",
+    preferredServices: ["Highlights - Partial", "Blow Dry & Style"],
+    preferredStaff: ["Emily Chen"],
+    tags: ["Regular"],
+    status: "active"
+  }
+];
+
+// Generate 30 more clients to reach 50 total
+for (let i = 121; i <= 150; i++) {
+  const genders: ('male' | 'female')[] = ['male', 'female'];
+  const gender = genders[i % 2];
+  const firstName = gender === 'male' 
+    ? ['James', 'William', 'Thomas', 'Charles', 'Joseph', 'George', 'Edward', 'Richard', 'Samuel', 'Henry'][i % 10]
+    : ['Mary', 'Patricia', 'Jennifer', 'Linda', 'Elizabeth', 'Barbara', 'Susan', 'Margaret', 'Dorothy', 'Ashley'][i % 10];
+  const lastName = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'][i % 10];
+  const fullName = `${firstName} ${lastName}`;
+  
+  mockClients.push({
+    id: i,
+    businessId: 1,
+    name: fullName,
+    email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}@email.com`,
+    phone: `+12345688${String(i).padStart(2, '0')}`,
+    avatar: `https://ui-avatars.com/api/?name=${firstName}+${lastName}&background=${['8B5CF6', 'EC4899', '10B981', 'F59E0B'][i % 4]}&color=fff`,
+    birthday: `19${80 + (i % 15)}-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
+    gender: gender,
+    joinDate: `2023-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
+    totalVisits: 5 + (i % 20),
+    totalSpent: (5 + (i % 20)) * 75,
+    lastVisit: `2024-12-${String((i % 28) + 1).padStart(2, '0')}`,
+    preferredServices: i % 2 === 0 ? ["Haircut & Style"] : ["Men's Haircut"],
+    preferredStaff: [mockClients[0].preferredStaff[0]],
+    tags: i % 5 === 0 ? ["Regular"] : [],
+    status: "active"
+  });
+}
+
+export const mockClientPhotos: ClientPhoto[] = [
+  {
+    id: 1,
+    clientId: 101,
+    url: "https://via.placeholder.com/400x300?text=Hair+Style+1",
+    date: "2024-12-20",
+    serviceId: 1,
+    serviceName: "Haircut & Style",
+    notes: "Long layers, face-framing"
+  },
+  {
+    id: 2,
+    clientId: 101,
+    url: "https://via.placeholder.com/400x300?text=Hair+Color+1",
+    date: "2024-11-15",
+    serviceId: 2,
+    serviceName: "Hair Coloring - Full",
+    notes: "Chocolate brown with caramel highlights"
+  },
+  {
+    id: 3,
+    clientId: 103,
+    url: "https://via.placeholder.com/400x300?text=Balayage+1",
+    date: "2024-12-18",
+    serviceId: 4,
+    serviceName: "Balayage",
+    notes: "Natural sun-kissed blonde"
+  }
+];
+
+export const mockClientNotes: ClientNote[] = [
+  {
+    id: 1,
+    clientId: 101,
+    staffId: 1,
+    staffName: "Emily Chen",
+    content: "Client very happy with today's haircut. Requested slightly more layers next time.",
+    createdAt: "2024-12-20T15:30:00Z"
+  },
+  {
+    id: 2,
+    clientId: 101,
+    staffId: 1,
+    staffName: "Emily Chen",
+    content: "Reminder: Client is allergic to ammonia-based products. Used organic color line.",
+    createdAt: "2024-11-15T14:20:00Z"
+  },
+  {
+    id: 3,
+    clientId: 103,
+    staffId: 4,
+    staffName: "Sarah Johnson",
+    content: "Applied balayage technique. Client loves the natural look!",
+    createdAt: "2024-12-18T16:45:00Z"
+  }
+];
+
+export const getClientById = (id: number): Client | undefined => {
+  return mockClients.find(client => client.id === id);
+};
+
+export const getClientPhotosByClientId = (clientId: number): ClientPhoto[] => {
+  return mockClientPhotos.filter(photo => photo.clientId === clientId);
+};
+
+export const getClientNotesByClientId = (clientId: number): ClientNote[] => {
+  return mockClientNotes.filter(note => note.clientId === clientId);
+};
